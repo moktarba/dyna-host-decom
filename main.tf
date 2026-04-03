@@ -16,6 +16,22 @@ locals {
   # MODE 4 — Par environnement
   by_env_enabled = try(local.config.by_env.enabled, false)
   by_env_list    = try(local.config.by_env.environments, [])
+
+  # ─── Déduplication cross-modes ───────────────────────────────────────────────
+  # Collecte tous les entity IDs ciblés par les modes activés, puis déduplique.
+  # Utile pour estimer l'impact réel sans double-comptage (un host peut
+  # correspondre à plusieurs modes simultanément).
+  _ids_by_name = local.by_name_enabled ? values(module.decommission_by_name[0].targeted_hosts) : []
+  _ids_by_mz   = local.by_mz_enabled ? [for v in values(module.decommission_by_mz[0].targeted_hosts) : v.entity_id] : []
+  _ids_by_tag  = local.by_tag_enabled ? [for v in values(module.decommission_by_tag[0].targeted_hosts) : v.entity_id] : []
+  _ids_by_env  = local.by_env_enabled ? [for v in values(module.decommission_by_env[0].targeted_hosts) : v.entity_id] : []
+
+  all_targeted_entity_ids = distinct(concat(
+    local._ids_by_name,
+    local._ids_by_mz,
+    local._ids_by_tag,
+    local._ids_by_env,
+  ))
 }
 
 # ─── MODE 1 : Par nom ────────────────────────────────────────────────────────
