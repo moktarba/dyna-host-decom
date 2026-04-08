@@ -1,4 +1,9 @@
 # Résolution des entity IDs à partir des noms de hosts
+
+ephemeral "vault_kv_secret_v2" "dt_token" {
+  mount = var.vault_mount
+  name = var.vault_dynatrace_path
+}
 data "dynatrace_entities" "hosts" {
   for_each = toset(var.hosts)
 

@@ -11,38 +11,39 @@ decommission:
   by_name:
     enabled: false
     hosts:
-      - "lemans - zld7266v.societe.mma.fr"
-      - "saran - WSAR1029.ads01.priv"
+      # - "lemans - zld7266v.societe.mma.fr"
+      # - "saran - WSAR1029.ads01.priv"
+      - "demo-coveuse-frontend-11-49p4d"
 
-  # MODE 2 — Par management zone (mzName)
-  # Avantages  : décommission groupée par périmètre métier/technique
-  # Limites    : une MZ peut contenir des hosts de plusieurs environnements
-  by_mz:
-    enabled: false
-    management_zones:
-      - "_ME_bas_to_configure"
-      - "LXC_MAAF_PR7"
+  # # MODE 2 — Par management zone (mzName)
+  # # Avantages  : décommission groupée par périmètre métier/technique
+  # # Limites    : une MZ peut contenir des hosts de plusieurs environnements
+  # by_mz:
+  #   enabled: false
+  #   management_zones:
+  #     # - "_ME_bas_to_configure"
+  #     # - "LXC_MAAF_PR7"
 
-  # MODE 3 — Par tag (tag key:value ou tag key seul)
-  # Avantages  : très flexible, fonctionne avec auto-tags ou custom tags
-  # Limites    : les tags doivent être déjà appliqués avant cet apply
-  by_tag:
-    enabled: false
-    tags:
-      - key: "usedby.norm_environment"
-        value: "pr7"
-      - key: "custom.tag.mzs"
-        value: null   # null = tag key seul (présence suffisante)
+  # # MODE 3 — Par tag (tag key:value ou tag key seul)
+  # # Avantages  : très flexible, fonctionne avec auto-tags ou custom tags
+  # # Limites    : les tags doivent être déjà appliqués avant cet apply
+  # by_tag:
+  #   enabled: false
+  #   tags:
+  #     # - key: "usedby.norm_environment"
+  #       # value: "pr7"
+  #     # - key: "custom.tag.mzs"
+  #       value: null   # null = tag key seul (présence suffisante)
 
-  # MODE 4 — Par type d'environnement (combinaison MZ + tag env)
-  # Avantages  : aligne avec la matrice de disponibilité par patrimoine/env
-  # Limites    : nécessite que les auto-tags d'environnement soient en place
-  by_env:
-    enabled: false
-    environments:
-      - name: "pr7"
-        tag_key: "usedby.norm_environment"
-        tag_value: "pr7"
-      - name: "r7"
-        tag_key: "usedby.norm_environment"
-        tag_value: "r7"
+  # # MODE 4 — Par type d'environnement (combinaison MZ + tag env)
+  # # Avantages  : aligne avec la matrice de disponibilité par patrimoine/env
+  # # Limites    : nécessite que les auto-tags d'environnement soient en place
+  # by_env:
+  #   enabled: false
+  #   environments:
+  #     - name: "pr7"
+  #       tag_key: "usedby.norm_environment"
+  #       tag_value: "pr7"
+  #     - name: "r7"
+  #       tag_key: "usedby.norm_environment"
+  #       tag_value: "r7"

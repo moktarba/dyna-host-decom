@@ -1,3 +1,9 @@
+
+ephemeral "vault_kv_secret_v2" "dt_token" {
+  mount = var.vault_mount
+  name = var.vault_dynatrace_path
+}
+
 locals {
   config = yamldecode(file(var.config_file)).decommission
 
